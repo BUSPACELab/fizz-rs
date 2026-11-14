@@ -101,6 +101,9 @@ fn build_fizz() -> String {
         // getdeps patches from the enclosing git root. Without a ceiling, a
         // scratch path inside a checkout (like target/) breaks boost's patch.
         .env("GIT_CEILING_DIRECTORIES", &install_dir)
+        // CMake 4 refuses projects that ask for CMake < 3.5, glog 0.5.0
+        // among them (getdeps builds it where the system's is too new).
+        .env("CMAKE_POLICY_VERSION_MINIMUM", "3.5")
         .arg("build/fbcode_builder/getdeps.py")
         .args(&["--scratch-path", &install_dir])
         .arg("--allow-system-packages")
