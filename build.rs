@@ -98,6 +98,9 @@ fn build_fizz() -> String {
 
     let status = Command::new("python3")
         .current_dir(fizz_directory)
+        // getdeps patches from the enclosing git root. Without a ceiling, a
+        // scratch path inside a checkout (like target/) breaks boost's patch.
+        .env("GIT_CEILING_DIRECTORIES", &install_dir)
         .arg("build/fbcode_builder/getdeps.py")
         .args(&["--scratch-path", &install_dir])
         .arg("--allow-system-packages")
@@ -250,19 +253,19 @@ fn main() {
     println!("cargo:rustc-link-lib=stdc++");
     println!("cargo:rustc-link-lib=boost_context"); // Required by Folly
 
-    // Add library search paths (adjust as needed for your system)
-    // These may need to be customized based on installation location
+    // getdeps' libraries come first: folly must link the boost it was built
+    // against, not a system one (Homebrew's boost 1.90 lacks `_jump_fcontext`).
+    for path in &fizz_dependencies {
+        println!("cargo:rustc-link-search=native={}/lib", path);
+        println!("cargo::rustc-link-arg=-Wl,-rpath,{}/lib", path);
+    }
+
+    // Then the system's, for what getdeps took from it.
     println!("cargo:rustc-link-search=native=/usr/local/lib");
     println!("cargo:rustc-link-search=native=/usr/lib");
     #[cfg(target_os = "macos")]
     {
         println!("cargo:rustc-link-search=native=/opt/homebrew/lib");
-    }
-
-    // Add lib directories for all fizz dependencies
-    for path in &fizz_dependencies {
-        println!("cargo:rustc-link-search=native={}/lib", path);
-        println!("cargo::rustc-link-arg=-Wl,-rpath,{}/lib", path);
     }
 
     // Rerun build script if any of these files change
