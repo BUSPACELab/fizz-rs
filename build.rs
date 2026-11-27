@@ -76,6 +76,17 @@ fn apply_fizz_patches(fizz_rs_directory: &str) {
         "fizz-xz-use-system-package.patch",
         xz_done,
     );
+
+    let libaio_manifest_path =
+        format!("{fizz_rs_directory}/third_party/fizz/build/fbcode_builder/manifests/libaio");
+    let libaio_done = fs::read_to_string(&libaio_manifest_path)
+        .map_or(false, |m| m.contains("codeberg.org/jmoyer/libaio"));
+    apply_one_patch(
+        fizz_rs_directory,
+        &fizz_dir,
+        "fizz-libaio-codeberg.patch",
+        libaio_done,
+    );
 }
 
 fn build_fizz() -> String {

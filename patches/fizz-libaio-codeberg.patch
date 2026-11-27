@@ -1,0 +1,22 @@
+pagure.io no longer serves libaio-libaio-0.3.113.tar.gz (HTTP 404), and
+folly needs libaio on Linux. Use the codeberg release tarball, as upstream
+fizz's manifest now does; its contents equal git tag libaio-0.3.113.
+
+--- a/build/fbcode_builder/manifests/libaio
++++ b/build/fbcode_builder/manifests/libaio
+@@ -8,12 +8,12 @@
+ libaio-devel
+ 
+ [download]
+-url = https://pagure.io/libaio/archive/libaio-0.3.113/libaio-libaio-0.3.113.tar.gz
+-sha256 = 716c7059703247344eb066b54ecbc3ca2134f0103307192e6c2b7dab5f9528ab
++url = https://codeberg.org/jmoyer/libaio/releases/download/libaio-0.3.113/libaio-0.3.113.tar.gz
++sha256 = 2c44d1c5fd0d43752287c9ae1eb9c023f04ef848ea8d4aafa46e9aedb678200b
+ 
+ [build]
+ builder = make
+-subdir = libaio-libaio-0.3.113
++subdir = libaio-0.3.113
+ 
+ [make.build_args.shared_libs=off]
+ ENABLE_SHARED=0
