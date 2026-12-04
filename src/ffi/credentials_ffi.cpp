@@ -223,6 +223,10 @@ ServiceCredential generate_delegated_credential(
         uint32_t validTime = credential.valid_time;
         auto expectedVerifyScheme = credential.expected_verify_scheme;
         auto credentialScheme = credential.credential_scheme;
+        // The client checks the expiry the credential itself implies, so read
+        // it from the credential rather than from a later clock reading.
+        auto expiresAt = fizz::extensions::DelegatedCredentialUtils::getCredentialExpiresTime(
+            generator.parentCert->getX509(), credential);
 
         // Generate credential PEM
         std::string credentialPEM = fizz::extensions::generateDelegatedCredentialPEM(
@@ -232,7 +236,6 @@ ServiceCredential generate_delegated_credential(
 
         // Calculate timestamps
         auto now = std::chrono::system_clock::now();
-        auto expiresAt = now + std::chrono::seconds(valid_seconds);
         uint64_t createdTimestamp = std::chrono::duration_cast<std::chrono::seconds>(
             now.time_since_epoch()).count();
         uint64_t expiresTimestamp = std::chrono::duration_cast<std::chrono::seconds>(
