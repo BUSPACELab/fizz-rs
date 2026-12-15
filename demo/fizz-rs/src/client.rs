@@ -3,7 +3,7 @@ use fizz_rs::{ClientTlsContext, VerificationInfo};
 use tokio::io::AsyncWriteExt;
 use tokio::net::TcpStream;
 
-const VERIFICATION_INFO_FILE: &'static str = "/tmp/fizz_client.json";
+const VERIFICATION_INFO_FILE: &'static str = "../fizz-sidecar/fizz_client.json";
 const PUBLIC_CERTIFICATE_FILE: &'static str = "../fizz-sidecar/fizz.crt";
 
 

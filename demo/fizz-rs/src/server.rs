@@ -4,7 +4,7 @@ use serde::Deserialize;
 use tokio::io::AsyncReadExt;
 use tokio::net::TcpListener;
 
-const CREDENTIAL_FILE: &'static str = "/tmp/fizz_server.json";
+const CREDENTIAL_FILE: &'static str = "../fizz-sidecar/fizz_server.json";
 const PUBLIC_CERTIFICATE_FILE: &'static str = "../fizz-sidecar/fizz.crt";
 
 #[derive(Deserialize)]
