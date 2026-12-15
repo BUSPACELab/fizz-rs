@@ -58,10 +58,10 @@ You may need to ensure that `LD_LIBRARY_PATH` is configured such that `libglog.s
 
 The demo directly contains a demo of an end to end flow using fizz_rs for delegated credentials.
 
-First run the sidecar to generate the delegated credential and verification info at `/tmp/fizz_server.json` and `/tmp/fizz_client.json`
+First run the sidecar to generate the delegated credential and verification info. The sidecar writes `fizz_server.json` and `fizz_client.json` into the directory you pass it. Only the owner can read `fizz_server.json`, because it holds the credential's private key.
 ```bash
 cd demo/fizz-sidecar
-bazel run :sidecar
+bazel run :sidecar -- "$PWD"
 ```
 
 Then, run the server and client, which use the delegated credentials to do a TLS handshake.
